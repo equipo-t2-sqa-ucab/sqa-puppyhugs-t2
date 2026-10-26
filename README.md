@@ -34,6 +34,7 @@ La auditoría aplica una revisión documental sistemática sobre el **Brief v1.1
 | Elemento | Detalle |
 |---|---|
 | Repositorio del equipo autor | [valen0311/Proyecto-PuppyHugs](https://github.com/valen0311/Proyecto-PuppyHugs) |
+| Copia auditada | [puppyhugs-codigo-auditado](https://github.com/equipo-t2-sqa-ucab/puppyhugs-codigo-auditado) |
 | Rama auditada | `main` |
 | Commit auditado | `4d8fe01` |
 | Equipo autor | Jhoselin Bello, Nadibeth Buiz, Naykarid Villegas, Paola Zambrano, Valentina Izquierdo |
