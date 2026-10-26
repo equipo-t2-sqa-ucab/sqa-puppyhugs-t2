@@ -83,7 +83,7 @@ Resultados de la **Fase 1 (revisión documental)**. Umbral de aprobación: índi
 | Google Sheets | Matriz SQA: listas L1 a L5, hallazgos, cronograma y métricas | [matriz SQA](https://docs.google.com/spreadsheets/d/12cm0lEeZfQ5LBFzquvrwreoLcutK586qWJJLWmyTM2s/edit?usp=sharing) |
 | Looker Studio | Dashboard de métricas | [dashboard](https://datastudio.google.com/reporting/761ff3e2-727a-49ab-a4a5-e18ede86e809) |
 | Trello | Gestión de tareas por rol | [tablero](https://trello.com/invite/b/6ade6fbb216b2aa568b901f9/ATTI32d2d428b231368c60ec8bdc1565161163898C96/sqa-puppyhugs-equipo-t2) |
-| SonarQube Cloud | Análisis estático del código (segundo avance) | `[enlace al proyecto en SonarQube]` |
+| SonarQube Cloud | Análisis estático del código (segundo avance) | [SonarQube](https://sonarcloud.io/project/overview?id=equipo-t2-sqa-ucab_puppyhugs-codigo-auditado) |
 
 ## Estructura del repositorio
 
