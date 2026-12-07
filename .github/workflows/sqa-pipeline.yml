@@ -1,0 +1,49 @@
+name: SQA Dual Pipeline - PuppyHugsApp (Seguridad ISO 25010)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      phase_id:
+        description: "Fase a auditar (ESTATICA o DINAMICA)"
+        required: true
+        default: "DINAMICA"
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  sqa-security-gate:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Verificar Guardrails MCP (10 Ítems Estrella)
+        run: |
+          mkdir -p sqa_logs
+          pytest tests/test_governance.py -v
+
+      - name: Ejecutar Suite de 156 Pruebas de Seguridad (ISO 25010)
+        run: |
+          pytest tests/test_security_suite_156.py -v --junitxml=sqa_logs/junit_security_156.xml
+
+      - name: Encender Agentes Duales (Gemini + Nemotron/OpenRouter) vía MCP
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_MODE: "openrouter"
+          DEEPSEEK_MODEL: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          HITL_SIGNING_SECRET: ${{ secrets.HITL_SIGNING_SECRET }}
+        run: |
+          python3 scripts/run_dual_audit.py --phase "${{ github.event.inputs.phase_id || 'DINAMICA' }}" --file sqa_logs/junit_security_156.xml --item DYN-SEC-01
+
+      - name: Subir Reporte SARIF v2.1.0
+        if: always()
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: sqa_logs/Static_Analysis_Results.sarif.json

@@ -1,0 +1,6 @@
+.env
+__pycache__/
+.pytest_cache/
+*.pyc
+sqa_logs/*.jsonl
+sqa_logs/pending_actions.json

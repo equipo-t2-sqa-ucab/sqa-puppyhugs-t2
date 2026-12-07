@@ -1,0 +1,32 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SQA-DualAgent-Security-PuppyHugs",
+          "version": "2.0.0"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "SEC-01",
+          "level": "error",
+          "message": {
+            "text": "[ESTATICA | Confidencialidad] El código contiene credenciales por defecto hardcodeadas en texto plano ('admin123') y registra activamente contraseñas sin cifrar en la salida estándar (System.out), vulnerando gravemente la confidencialidad de la información sensible de autenticación."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "puppyhugs-codigo-auditado-main/puppyhugs-backend/src/main/java/com/puppyhugs/service/ClienteService.java"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
